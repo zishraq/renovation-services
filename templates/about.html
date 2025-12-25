@@ -1,7 +1,36 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}About Us - Professional Renovation Services{% endblock %}
+{% block title %}About Us - PROS Construction | 15+ Years of Renovation Excellence{% endblock %}
+
+{% block meta_description %}Learn about PROS Construction: 15+ years experience, 500+ completed projects, 300+ satisfied clients. Licensed & insured renovation professionals serving the DC Metro area.{% endblock %}
+
+{% block og_title %}About PROS Construction - Your Trusted Renovation Partner{% endblock %}
+{% block og_description %}Meet the team behind 500+ successful renovation projects. Licensed, insured, and committed to quality craftsmanship since 2009.{% endblock %}
+
+{% block structured_data %}
+{{ block.super }}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "name": "About PROS Construction",
+    "description": "Learn about PROS Construction's 15+ years of renovation expertise",
+    "url": "{{ request.build_absolute_uri }}",
+    "mainEntity": {
+        "@type": "Organization",
+        "name": "PROS Construction LLC",
+        "foundingDate": "2009",
+        "numberOfEmployees": {
+            "@type": "QuantitativeValue",
+            "minValue": 10,
+            "maxValue": 50
+        },
+        "knowsAbout": ["Drywall Installation", "Metal Framing", "Commercial Renovation", "Acoustical Ceilings", "Interior Painting"]
+    }
+}
+</script>
+{% endblock %}
 
 {% block content %}
 <div class="about-hero">
@@ -20,10 +49,10 @@
         <div class="col-lg-6 mb-4">
             <div class="about-image-wrapper">
                 <div class="about-img-1" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-                    <i class="fas fa-hard-hat fa-5x text-white"></i>
+                    <i class="fas fa-hard-hat fa-5x text-white" aria-hidden="true"></i>
                 </div>
                 <div class="about-img-2" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
-                    <i class="fas fa-tools fa-5x text-white"></i>
+                    <i class="fas fa-tools fa-5x text-white" aria-hidden="true"></i>
                 </div>
                 <div class="experience-badge">
                     <h2>15+</h2>
@@ -34,28 +63,28 @@
         <div class="col-lg-6">
             <h2 class="mb-4">Quality Craftsmanship You Can Trust</h2>
             <p class="mb-4">We specialize in transforming residential and commercial spaces with precision and care. Our team of skilled professionals brings expertise in every aspect of renovation and construction.</p>
-            
+
             <div class="row mb-4">
                 <div class="col-6">
                     <div class="d-flex align-items-center mb-3">
-                        <i class="fas fa-check-circle text-warning fa-2x me-3"></i>
+                        <i class="fas fa-check-circle text-warning fa-2x me-3" aria-hidden="true"></i>
                         <div>
-                            <h5 class="mb-0">500+</h5>
+                            <h3 class="mb-0 h5">500+</h3>
                             <small>Projects Completed</small>
                         </div>
                     </div>
                 </div>
                 <div class="col-6">
                     <div class="d-flex align-items-center mb-3">
-                        <i class="fas fa-users text-warning fa-2x me-3"></i>
+                        <i class="fas fa-users text-warning fa-2x me-3" aria-hidden="true"></i>
                         <div>
-                            <h5 class="mb-0">300+</h5>
+                            <h3 class="mb-0 h5">300+</h3>
                             <small>Happy Clients</small>
                         </div>
                     </div>
                 </div>
             </div>
-            
+
             <a href="{% url 'contact' %}" class="btn btn-warning btn-lg">Start Your Project</a>
         </div>
     </div>
@@ -69,27 +98,27 @@
             <div class="col-md-4">
                 <div class="value-card h-100">
                     <div class="icon-wrapper mb-3">
-                        <i class="fas fa-award fa-2x"></i>
+                        <i class="fas fa-award fa-2x" aria-hidden="true"></i>
                     </div>
-                    <h4>Licensed & Insured</h4>
+                    <h3 class="h4">Licensed & Insured</h3>
                     <p>Fully licensed professionals with comprehensive insurance coverage for your peace of mind.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="value-card h-100">
                     <div class="icon-wrapper mb-3">
-                        <i class="fas fa-handshake fa-2x"></i>
+                        <i class="fas fa-handshake fa-2x" aria-hidden="true"></i>
                     </div>
-                    <h4>Reliable Service</h4>
+                    <h3 class="h4">Reliable Service</h3>
                     <p>We show up on time, communicate clearly, and deliver exactly what we promise.</p>
                 </div>
             </div>
             <div class="col-md-4">
                 <div class="value-card h-100">
                     <div class="icon-wrapper mb-3">
-                        <i class="fas fa-star fa-2x"></i>
+                        <i class="fas fa-star fa-2x" aria-hidden="true"></i>
                     </div>
-                    <h4>Quality Guarantee</h4>
+                    <h3 class="h4">Quality Guarantee</h3>
                     <p>We stand behind our work with a satisfaction guarantee on all services.</p>
                 </div>
             </div>
@@ -105,36 +134,36 @@
             <div class="col-md-3 text-center">
                 <div class="team-member">
                     <div class="team-img mx-auto mb-3" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-                        <i class="fas fa-user-tie fa-4x text-white"></i>
+                        <i class="fas fa-user-tie fa-4x text-white" aria-hidden="true"></i>
                     </div>
-                    <h5>John Smith</h5>
+                    <h3 class="h5">John Smith</h3>
                     <p class="text-muted">Founder & Lead Contractor</p>
                 </div>
             </div>
             <div class="col-md-3 text-center">
                 <div class="team-member">
                     <div class="team-img mx-auto mb-3" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
-                        <i class="fas fa-user fa-4x text-white"></i>
+                        <i class="fas fa-user fa-4x text-white" aria-hidden="true"></i>
                     </div>
-                    <h5>Mike Johnson</h5>
+                    <h3 class="h5">Mike Johnson</h3>
                     <p class="text-muted">Drywall Specialist</p>
                 </div>
             </div>
             <div class="col-md-3 text-center">
                 <div class="team-member">
                     <div class="team-img mx-auto mb-3" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
-                        <i class="fas fa-user fa-4x text-white"></i>
+                        <i class="fas fa-user fa-4x text-white" aria-hidden="true"></i>
                     </div>
-                    <h5>David Lee</h5>
+                    <h3 class="h5">David Lee</h3>
                     <p class="text-muted">Framing Expert</p>
                 </div>
             </div>
             <div class="col-md-3 text-center">
                 <div class="team-member">
                     <div class="team-img mx-auto mb-3" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
-                        <i class="fas fa-user fa-4x text-white"></i>
+                        <i class="fas fa-user fa-4x text-white" aria-hidden="true"></i>
                     </div>
-                    <h5>Tom Wilson</h5>
+                    <h3 class="h5">Tom Wilson</h3>
                     <p class="text-muted">Painting Lead</p>
                 </div>
             </div>

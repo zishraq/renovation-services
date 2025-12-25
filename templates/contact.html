@@ -1,75 +1,106 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Contact Us - Get Your Free Quote{% endblock %}
+{% block title %}Contact Us - Get Your Free Renovation Quote | PROS Construction{% endblock %}
+
+{% block meta_description %}Request a free renovation quote from PROS Construction. Call (571) 596-3990 or fill out our form. Serving DC Metro area with drywall, framing, painting & more. Response within 24 hours!{% endblock %}
+
+{% block og_title %}Get Your Free Quote - PROS Construction{% endblock %}
+{% block og_description %}Contact PROS Construction for a free renovation estimate. Professional drywall, framing, and painting services. We respond within 24 hours!{% endblock %}
+
+{% block structured_data %}
+{{ block.super }}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact PROS Construction",
+    "description": "Request a free quote for renovation services",
+    "url": "{{ request.build_absolute_uri }}",
+    "mainEntity": {
+        "@type": "LocalBusiness",
+        "name": "PROS Construction LLC",
+        "telephone": "+1-571-596-3990",
+        "email": "info@prosconstruction.com",
+        "openingHours": "Mo-Sa 07:00-18:00",
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+1-571-596-3990",
+            "contactType": "customer service",
+            "availableLanguage": ["English", "Spanish"]
+        }
+    }
+}
+</script>
+{% endblock %}
 
 {% block content %}
 <div class="container py-5 mt-5">
     <h1 class="text-center mb-5">Get Your Free Quote</h1>
-    
+
     <div class="row">
         <div class="col-lg-8 mx-auto">
             <div class="card shadow">
                 <div class="card-body p-4">
-                    <form method="post">
+                    <form method="post" aria-label="Contact form for free quote request">
                         {% csrf_token %}
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                {{ form.name.label_tag }}
+                                <label for="id_name" class="form-label">Your Name</label>
                                 {{ form.name }}
                             </div>
                             <div class="col-md-6 mb-3">
-                                {{ form.email.label_tag }}
+                                <label for="id_email" class="form-label">Email Address</label>
                                 {{ form.email }}
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6 mb-3">
-                                {{ form.phone.label_tag }}
+                                <label for="id_phone" class="form-label">Phone Number</label>
                                 {{ form.phone }}
                             </div>
                             <div class="col-md-6 mb-3">
-                                {{ form.service_interested.label_tag }}
+                                <label for="id_service_interested" class="form-label">Service Interested In</label>
                                 {{ form.service_interested }}
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-4 mb-3">
-                                {{ form.property_type.label_tag }}
+                                <label for="id_property_type" class="form-label">Property Type</label>
                                 {{ form.property_type }}
                             </div>
                             <div class="col-md-4 mb-3">
-                                {{ form.timeline.label_tag }}
+                                <label for="id_timeline" class="form-label">Project Timeline</label>
                                 {{ form.timeline }}
                             </div>
                             <div class="col-md-4 mb-3">
-                                {{ form.budget_range.label_tag }}
+                                <label for="id_budget_range" class="form-label">Budget Range</label>
                                 {{ form.budget_range }}
                             </div>
                         </div>
                         <div class="mb-3">
-                            {{ form.message.label_tag }}
+                            <label for="id_message" class="form-label">Project Details</label>
                             {{ form.message }}
                         </div>
                         <button type="submit" class="btn btn-warning btn-lg w-100">Send Message</button>
                     </form>
                 </div>
             </div>
-            
+
             <div class="row mt-5">
                 <div class="col-md-4 text-center">
-                    <i class="fas fa-phone fa-2x text-warning mb-3"></i>
-                    <h5>Call Us</h5>
-                    <p>(571) 596-3990</p>
+                    <i class="fas fa-phone fa-2x text-warning mb-3" aria-hidden="true"></i>
+                    <h2 class="h5">Call Us</h2>
+                    <p><a href="tel:+15715963990">(571) 596-3990</a></p>
                 </div>
                 <div class="col-md-4 text-center">
-                    <i class="fas fa-envelope fa-2x text-warning mb-3"></i>
-                    <h5>Email</h5>
-                    <p>info@xxxxxxx.com</p>
+                    <i class="fas fa-envelope fa-2x text-warning mb-3" aria-hidden="true"></i>
+                    <h2 class="h5">Email</h2>
+                    <p><a href="mailto:info@prosconstruction.com">info@prosconstruction.com</a></p>
                 </div>
                 <div class="col-md-4 text-center">
-                    <i class="fas fa-clock fa-2x text-warning mb-3"></i>
-                    <h5>Hours</h5>
+                    <i class="fas fa-clock fa-2x text-warning mb-3" aria-hidden="true"></i>
+                    <h2 class="h5">Hours</h2>
                     <p>Mon-Sat: 7AM-6PM</p>
                 </div>
             </div>

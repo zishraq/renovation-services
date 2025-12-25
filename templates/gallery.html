@@ -1,7 +1,50 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Gallery - Our Work Portfolio{% endblock %}
+{% block title %}Project Gallery - Renovation Portfolio | PROS Construction{% endblock %}
+
+{% block meta_description %}Browse PROS Construction's portfolio of 500+ completed projects. See real examples of our drywall, framing, ceiling, and commercial renovation work in the DC Metro area.{% endblock %}
+
+{% block og_title %}Our Work Gallery - PROS Construction Portfolio{% endblock %}
+{% block og_description %}Real projects. Real results. Browse our portfolio of drywall, framing, ceiling, and renovation work across the DC Metro area.{% endblock %}
+
+{% block structured_data %}
+{{ block.super }}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "PROS Construction Project Gallery",
+    "description": "Portfolio of completed renovation and construction projects",
+    "url": "{{ request.build_absolute_uri }}",
+    "mainEntity": {
+        "@type": "ItemList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Warehouse Framing Projects"
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Custom Ceiling Installations"
+            },
+            {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Commercial Renovations"
+            },
+            {
+                "@type": "ListItem",
+                "position": 4,
+                "name": "Drywall & Finishing Work"
+            }
+        ]
+    }
+}
+</script>
+{% endblock %}
 
 {% block content %}
 <div class="gallery-header" style="background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('/media/projects/gallery/frame-construction.jpg') center/cover;">
@@ -13,105 +56,155 @@
 
 <div class="container py-5">
     <div class="row g-4">
-        <!-- All your actual construction images -->
+        <!-- Gallery items with descriptive alt text for SEO -->
         <div class="col-md-6 col-lg-4">
-            <div class="gallery-image">
-                <img src="/media/projects/gallery/warehouse-framing-2.jpg" alt="Warehouse Framing" class="img-fluid">
+            <article class="gallery-image">
+                <img src="/media/projects/gallery/warehouse-framing-2.jpg"
+                     alt="Large warehouse metal stud framing installation with door openings"
+                     class="img-fluid"
+                     loading="lazy"
+                     width="400"
+                     height="300">
                 <div class="image-caption">
-                    <h5>Warehouse Framing</h5>
-                    <p>Warehouse Framing</p>
+                    <h2 class="h5">Warehouse Framing</h2>
+                    <p>Commercial metal stud installation</p>
                 </div>
-            </div>
+            </article>
         </div>
 
         <div class="col-md-6 col-lg-4">
-            <div class="gallery-image">
-                <img src="/media/projects/gallery/ceiling-grid-1.jpg" alt="Ceiling Grid Work" class="img-fluid">
+            <article class="gallery-image">
+                <img src="/media/projects/gallery/ceiling-grid-1.jpg"
+                     alt="Commercial drop ceiling grid system installation in office space"
+                     class="img-fluid"
+                     loading="lazy"
+                     width="400"
+                     height="300">
                 <div class="image-caption">
-                    <h5>Ceiling Grid System</h5>
+                    <h2 class="h5">Ceiling Grid System</h2>
                     <p>Commercial office installation</p>
                 </div>
-            </div>
+            </article>
         </div>
 
         <div class="col-md-6 col-lg-4">
-            <div class="gallery-image">
-                <img src="/media/projects/gallery/dome-ceiling.jpg" alt="Custom Dome" class="img-fluid">
+            <article class="gallery-image">
+                <img src="/media/projects/gallery/dome-ceiling.jpg"
+                     alt="Custom architectural dome ceiling with curved drywall and exposed HVAC"
+                     class="img-fluid"
+                     loading="lazy"
+                     width="400"
+                     height="300">
                 <div class="image-caption">
-                    <h5>Architectural Dome</h5>
+                    <h2 class="h5">Architectural Dome</h2>
                     <p>Custom ceiling feature</p>
                 </div>
-            </div>
+            </article>
         </div>
 
         <div class="col-md-6 col-lg-4">
-            <div class="gallery-image">
-                <img src="/media/projects/gallery/drywall-framing.jpg" alt="Framing Work" class="img-fluid">
+            <article class="gallery-image">
+                <img src="/media/projects/gallery/drywall-framing.jpg"
+                     alt="Metal framing with fiberglass insulation installed in commercial building"
+                     class="img-fluid"
+                     loading="lazy"
+                     width="400"
+                     height="300">
                 <div class="image-caption">
-                    <h5>Metal Framing</h5>
+                    <h2 class="h5">Metal Framing</h2>
                     <p>With insulation</p>
                 </div>
-            </div>
+            </article>
         </div>
 
         <div class="col-md-6 col-lg-4">
-            <div class="gallery-image">
-                <img src="/media/projects/gallery/sports-wall.jpg" alt="Sports Facility" class="img-fluid">
+            <article class="gallery-image">
+                <img src="/media/projects/gallery/sports-wall.jpg"
+                     alt="Sports facility interior with Maryland Terps wall graphics and ceiling work"
+                     class="img-fluid"
+                     loading="lazy"
+                     width="400"
+                     height="300">
                 <div class="image-caption">
-                    <h5>Sports Complex</h5>
+                    <h2 class="h5">Sports Complex</h2>
                     <p>Complete renovation</p>
                 </div>
-            </div>
+            </article>
         </div>
 
         <div class="col-md-6 col-lg-4">
-            <div class="gallery-image">
-                <img src="/media/projects/gallery/bathroom-ceiling.jpg" alt="Bathroom Ceiling" class="img-fluid">
+            <article class="gallery-image">
+                <img src="/media/projects/gallery/bathroom-ceiling.jpg"
+                     alt="Bathroom ceiling with moisture-resistant drywall and recessed lighting"
+                     class="img-fluid"
+                     loading="lazy"
+                     width="400"
+                     height="300">
                 <div class="image-caption">
-                    <h5>Bathroom Ceiling</h5>
+                    <h2 class="h5">Bathroom Ceiling</h2>
                     <p>Moisture-resistant installation</p>
                 </div>
-            </div>
+            </article>
         </div>
 
         <div class="col-md-6 col-lg-4">
-            <div class="gallery-image">
-                <img src="/media/projects/gallery/finished-ceiling.jpg" alt="Finished Ceiling" class="img-fluid">
+            <article class="gallery-image">
+                <img src="/media/projects/gallery/finished-ceiling.jpg"
+                     alt="Modern curved ceiling design with integrated recessed lighting"
+                     class="img-fluid"
+                     loading="lazy"
+                     width="400"
+                     height="300">
                 <div class="image-caption">
-                    <h5>Modern Ceiling</h5>
+                    <h2 class="h5">Modern Ceiling</h2>
                     <p>Curved design elements</p>
                 </div>
-            </div>
+            </article>
         </div>
 
         <div class="col-md-6 col-lg-4">
-            <div class="gallery-image">
-                <img src="/media/projects/gallery/warehouse-framing.jpg" alt="Warehouse" class="img-fluid">
+            <article class="gallery-image">
+                <img src="/media/projects/gallery/warehouse-framing.jpg"
+                     alt="Large scale warehouse framing project showing metal stud walls"
+                     class="img-fluid"
+                     loading="lazy"
+                     width="400"
+                     height="300">
                 <div class="image-caption">
-                    <h5>Warehouse Project</h5>
+                    <h2 class="h5">Warehouse Project</h2>
                     <p>Large scale construction</p>
                 </div>
-            </div>
+            </article>
         </div>
 
         <div class="col-md-6 col-lg-4">
-            <div class="gallery-image">
-                <img src="/media/projects/gallery/hallway-finished.jpg" alt="Finished Hallway" class="img-fluid">
+            <article class="gallery-image">
+                <img src="/media/projects/gallery/hallway-finished.jpg"
+                     alt="Finished commercial hallway with smooth drywall and professional paint"
+                     class="img-fluid"
+                     loading="lazy"
+                     width="400"
+                     height="300">
                 <div class="image-caption">
-                    <h5>Completed Hallway</h5>
+                    <h2 class="h5">Completed Hallway</h2>
                     <p>Professional finish</p>
                 </div>
-            </div>
+            </article>
         </div>
 
         <div class="col-md-6 col-lg-4">
-            <div class="gallery-image">
-                <img src="/media/projects/gallery/curved-ceiling-detail.jpg" alt="Frame Detail" class="img-fluid">
+            <article class="gallery-image">
+                <img src="/media/projects/gallery/curved-ceiling-detail.jpg"
+                     alt="Detailed view of curved ceiling framing showing precise craftsmanship"
+                     class="img-fluid"
+                     loading="lazy"
+                     width="400"
+                     height="300">
                 <div class="image-caption">
-                    <h5>Precision Framing</h5>
+                    <h2 class="h5">Precision Framing</h2>
                     <p>Attention to detail</p>
                 </div>
-            </div>
+            </article>
         </div>
     </div>
 </div>

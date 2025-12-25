@@ -1,7 +1,29 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Home - Professional Renovation Services{% endblock %}
+{% block title %}PROS Construction - Professional Drywall, Framing & Renovation Services{% endblock %}
+
+{% block meta_description %}PROS Construction: DC Metro's trusted renovation experts. Specializing in drywall, metal framing, acoustical ceilings, painting & demolition. 15+ years experience, 500+ projects. Free estimates!{% endblock %}
+
+{% block og_title %}PROS Construction - Transform Your Space with Expert Renovation{% endblock %}
+{% block og_description %}Professional drywall, framing, painting & renovation services in the DC Metropolitan area. 15+ years experience. Get your free quote today!{% endblock %}
+
+{% block structured_data %}
+{{ block.super }}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "PROS Construction - Professional Renovation Services",
+    "description": "Professional construction and renovation services specializing in drywall, framing, painting, and acoustical ceilings in the DC Metro area.",
+    "url": "{{ request.build_absolute_uri }}",
+    "mainEntity": {
+        "@type": "LocalBusiness",
+        "name": "PROS Construction LLC"
+    }
+}
+</script>
+{% endblock %}
 
 {% block content %}
 <!-- Hero Section with REAL project image -->
@@ -25,32 +47,31 @@
         <h2 class="text-center mb-2">Our Recent Projects</h2>
         <p class="text-center text-muted mb-5">Real transformations by our expert team</p>
 
-{#        <div style="max-width: 900px; margin: 0 auto;">#}
-
             <!-- Project 1 -->
-            <div class="project-card-wrapper" style="background: white; border-radius: 10px; margin-bottom: 20px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <article class="project-card-wrapper" style="background: white; border-radius: 10px; margin-bottom: 20px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
                 <div class="row g-0">
                     <div class="col-12 col-md-4">
                         <img src="/media/projects/gallery/warehouse-framing-2.jpg"
                              style="width: 100%; height: 180px; object-fit: cover; display: block;"
-                             alt="Ceiling Grid">
+                             alt="Commercial warehouse metal framing project showing steel stud installation"
+                             loading="lazy">
                     </div>
                     <div class="col-12 col-md-8 d-flex align-items-center">
                         <div style="padding: 20px; width: 100%;">
-                            <h5 style="margin-bottom: 10px; color: #333;">Warehouse Framing</h5>
+                            <h3 style="margin-bottom: 10px; color: #333; font-size: 1.25rem;">Warehouse Framing</h3>
                             <p style="color: #666; font-size: 14px; margin-bottom: 10px;">Commercial office space with modern grid system. Professional finish for optimal acoustics.</p>
                             <span class="badge bg-warning text-dark">Framing</span>
                         </div>
                     </div>
                 </div>
-            </div>
+            </article>
 
             <!-- Project 2 -->
-            <div class="project-card-wrapper" style="background: white; border-radius: 10px; margin-bottom: 20px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <article class="project-card-wrapper" style="background: white; border-radius: 10px; margin-bottom: 20px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
                 <div class="row g-0">
                     <div class="col-12 col-md-8 order-2 order-md-1 d-flex align-items-center">
                         <div style="padding: 20px; width: 100%;">
-                            <h5 style="margin-bottom: 10px; color: #333;">Custom Dome Ceiling</h5>
+                            <h3 style="margin-bottom: 10px; color: #333; font-size: 1.25rem;">Custom Dome Ceiling</h3>
                             <p style="color: #666; font-size: 14px; margin-bottom: 10px;">Architectural specialty work with curved design elements. A centerpiece that transforms any space.</p>
                             <span class="badge bg-primary">Specialty Work</span>
                         </div>
@@ -58,35 +79,37 @@
                     <div class="col-12 col-md-4 order-1 order-md-2">
                         <img src="/media/projects/gallery/dome-ceiling.jpg"
                              style="width: 100%; height: 180px; object-fit: cover; display: block;"
-                             alt="Dome Ceiling">
+                             alt="Custom architectural dome ceiling with curved drywall design"
+                             loading="lazy">
                     </div>
                 </div>
-            </div>
+            </article>
 
             <!-- Project 3 -->
-            <div class="project-card-wrapper" style="background: white; border-radius: 10px; margin-bottom: 20px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <article class="project-card-wrapper" style="background: white; border-radius: 10px; margin-bottom: 20px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
                 <div class="row g-0">
                     <div class="col-12 col-md-4">
                         <img src="/media/projects/gallery/drywall-framing.jpg"
                              style="width: 100%; height: 180px; object-fit: cover; display: block;"
-                             alt="Framing">
+                             alt="Metal stud framing with insulation installation"
+                             loading="lazy">
                     </div>
                     <div class="col-12 col-md-8 d-flex align-items-center">
                         <div style="padding: 20px; width: 100%;">
-                            <h5 style="margin-bottom: 10px; color: #333;">Metal Framing & Insulation</h5>
+                            <h3 style="margin-bottom: 10px; color: #333; font-size: 1.25rem;">Metal Framing & Insulation</h3>
                             <p style="color: #666; font-size: 14px; margin-bottom: 10px;">Complete wall systems with energy-efficient insulation. Building foundations for lasting renovations.</p>
                             <span class="badge bg-success">Framing</span>
                         </div>
                     </div>
                 </div>
-            </div>
+            </article>
 
             <!-- Project 4 -->
-            <div class="project-card-wrapper" style="background: white; border-radius: 10px; margin-bottom: 20px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <article class="project-card-wrapper" style="background: white; border-radius: 10px; margin-bottom: 20px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
                 <div class="row g-0">
                     <div class="col-12 col-md-8 order-2 order-md-1 d-flex align-items-center">
                         <div style="padding: 20px; width: 100%;">
-                            <h5 style="margin-bottom: 10px; color: #333;">Sports Facility Renovation</h5>
+                            <h3 style="margin-bottom: 10px; color: #333; font-size: 1.25rem;">Sports Facility Renovation</h3>
                             <p style="color: #666; font-size: 14px; margin-bottom: 10px;">Complete interior transformation with custom graphics. Created an inspiring athletic environment.</p>
                             <span class="badge bg-info text-white">Renovation</span>
                         </div>
@@ -94,35 +117,37 @@
                     <div class="col-12 col-md-4 order-1 order-md-2">
                         <img src="/media/projects/gallery/sports-wall.jpg"
                              style="width: 100%; height: 180px; object-fit: cover; display: block;"
-                             alt="Sports Facility">
+                             alt="Sports facility interior renovation with custom wall graphics"
+                             loading="lazy">
                     </div>
                 </div>
-            </div>
+            </article>
 
             <!-- Project 5 -->
-            <div class="project-card-wrapper" style="background: white; border-radius: 10px; margin-bottom: 20px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <article class="project-card-wrapper" style="background: white; border-radius: 10px; margin-bottom: 20px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
                 <div class="row g-0">
                     <div class="col-12 col-md-4">
                         <img src="/media/projects/gallery/finished-ceiling.jpg"
                              style="width: 100%; height: 180px; object-fit: cover; display: block;"
-                             alt="Finished Ceiling">
+                             alt="Modern curved ceiling with integrated lighting design"
+                             loading="lazy">
                     </div>
                     <div class="col-12 col-md-8 d-flex align-items-center">
                         <div style="padding: 20px; width: 100%;">
-                            <h5 style="margin-bottom: 10px; color: #333;">Modern Ceiling Design</h5>
+                            <h3 style="margin-bottom: 10px; color: #333; font-size: 1.25rem;">Modern Ceiling Design</h3>
                             <p style="color: #666; font-size: 14px; margin-bottom: 10px;">Curved architectural elements with integrated lighting. Contemporary design meets functional excellence.</p>
                             <span class="badge bg-secondary">Modern Design</span>
                         </div>
                     </div>
                 </div>
-            </div>
+            </article>
 
             <!-- Project 6 -->
-            <div class="project-card-wrapper" style="background: white; border-radius: 10px; margin-bottom: 20px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+            <article class="project-card-wrapper" style="background: white; border-radius: 10px; margin-bottom: 20px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
                 <div class="row g-0">
                     <div class="col-12 col-md-8 order-2 order-md-1 d-flex align-items-center">
                         <div style="padding: 20px; width: 100%;">
-                            <h5 style="margin-bottom: 10px; color: #333;">Large Scale Construction</h5>
+                            <h3 style="margin-bottom: 10px; color: #333; font-size: 1.25rem;">Large Scale Construction</h3>
                             <p style="color: #666; font-size: 14px; margin-bottom: 10px;">25,000 sq ft warehouse build-out. From bare structure to functional space.</p>
                             <span class="badge bg-danger">Commercial</span>
                         </div>
@@ -130,12 +155,11 @@
                     <div class="col-12 col-md-4 order-1 order-md-2">
                         <img src="/media/projects/gallery/warehouse-framing.jpg"
                              style="width: 100%; height: 180px; object-fit: cover; display: block;"
-                             alt="Warehouse">
+                             alt="Large scale warehouse construction with metal framing"
+                             loading="lazy">
                     </div>
                 </div>
-            </div>
-
-{#        </div>#}
+            </article>
 
         <div class="text-center mt-5">
             <a href="{% url 'gallery' %}" class="btn btn-warning btn-lg">View Full Gallery</a>
@@ -150,57 +174,57 @@
         <div class="row g-4">
             <div class="col-md-6 col-lg-3">
                 <div class="service-item text-center">
-                    <i class="fas fa-paint-roller fa-3x text-warning mb-3"></i>
-                    <h5>Drywall Work</h5>
+                    <i class="fas fa-paint-roller fa-3x text-warning mb-3" aria-hidden="true"></i>
+                    <h3 class="h5">Drywall Work</h3>
                     <p class="text-muted small">Professional finishing</p>
                 </div>
             </div>
             <div class="col-md-6 col-lg-3">
                 <div class="service-item text-center">
-                    <i class="fas fa-hammer fa-3x text-primary mb-3"></i>
-                    <h5>Metal & Wood Framing</h5>
+                    <i class="fas fa-hammer fa-3x text-primary mb-3" aria-hidden="true"></i>
+                    <h3 class="h5">Metal & Wood Framing</h3>
                     <p class="text-muted small">Structural solutions</p>
                 </div>
             </div>
             <div class="col-md-6 col-lg-3">
                 <div class="service-item text-center">
-                    <i class="fas fa-paint-brush fa-3x text-success mb-3"></i>
-                    <h5>Painting</h5>
+                    <i class="fas fa-paint-brush fa-3x text-success mb-3" aria-hidden="true"></i>
+                    <h3 class="h5">Painting</h3>
                     <p class="text-muted small">Interior & exterior</p>
                 </div>
             </div>
             <div class="col-md-6 col-lg-3">
                 <div class="service-item text-center">
-                    <i class="fas fa-th fa-3x text-info mb-3"></i>
-                    <h5>Acoustical Ceiling</h5>
+                    <i class="fas fa-th fa-3x text-info mb-3" aria-hidden="true"></i>
+                    <h3 class="h5">Acoustical Ceiling</h3>
                     <p class="text-muted small">Drop ceiling systems</p>
                 </div>
             </div>
             <div class="col-md-6 col-lg-3">
                 <div class="service-item text-center">
-                    <i class="fas fa-house-damage fa-3x text-danger mb-3"></i>
-                    <h5>Demolition</h5>
+                    <i class="fas fa-house-damage fa-3x text-danger mb-3" aria-hidden="true"></i>
+                    <h3 class="h5">Demolition</h3>
                     <p class="text-muted small">Safe teardown</p>
                 </div>
             </div>
             <div class="col-md-6 col-lg-3">
                 <div class="service-item text-center">
-                    <i class="fas fa-trash-alt fa-3x text-secondary mb-3"></i>
-                    <h5>Junk Removal</h5>
+                    <i class="fas fa-trash-alt fa-3x text-secondary mb-3" aria-hidden="true"></i>
+                    <h3 class="h5">Junk Removal</h3>
                     <p class="text-muted small">Complete cleanup</p>
                 </div>
             </div>
             <div class="col-md-6 col-lg-3">
                 <div class="service-item text-center">
-                    <i class="fas fa-temperature-low fa-3x text-warning mb-3"></i>
-                    <h5>Insulation</h5>
+                    <i class="fas fa-temperature-low fa-3x text-warning mb-3" aria-hidden="true"></i>
+                    <h3 class="h5">Insulation</h3>
                     <p class="text-muted small">Energy efficiency</p>
                 </div>
             </div>
             <div class="col-md-6 col-lg-3">
                 <div class="service-item text-center">
-                    <i class="fas fa-door-open fa-3x text-primary mb-3"></i>
-                    <h5>Door Installation</h5>
+                    <i class="fas fa-door-open fa-3x text-primary mb-3" aria-hidden="true"></i>
+                    <h3 class="h5">Door Installation</h3>
                     <p class="text-muted small">Professional install</p>
                 </div>
             </div>
@@ -283,7 +307,5 @@
         height: 180px;
     }
 }
-
-
 </style>
 {% endblock %}

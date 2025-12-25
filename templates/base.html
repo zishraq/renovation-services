@@ -6,12 +6,74 @@
     <title>{% block title %}Professional Renovation Services{% endblock %}</title>
     {% load static %}
 
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="{% block meta_description %}PROS Construction offers professional drywall, framing, painting, and renovation services in the DC Metropolitan area. Licensed & insured with 15+ years experience. Free quotes!{% endblock %}">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{ request.build_absolute_uri }}">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{% block og_title %}PROS Construction - Professional Renovation Services{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}Professional drywall, framing, painting & renovation services. 15+ years experience, 500+ projects completed. Get your free quote today!{% endblock %}">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    <meta property="og:site_name" content="PROS Construction">
+    {% block og_image %}<meta property="og:image" content="{% static 'images/og-image.jpg' %}">{% endblock %}
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{% block twitter_title %}PROS Construction{% endblock %}">
+    <meta name="twitter:description" content="{% block twitter_description %}Professional renovation services - Drywall, Framing, Painting & More{% endblock %}">
+
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Custom CSS -->
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <!-- Structured Data (JSON-LD) -->
+    {% block structured_data %}
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "@id": "{{ request.scheme }}://{{ request.get_host }}/#organization",
+        "name": "PROS Construction LLC",
+        "description": "Professional construction and renovation services specializing in drywall, framing, painting, and acoustical ceilings.",
+        "url": "{{ request.scheme }}://{{ request.get_host }}",
+        "telephone": "+1-571-596-3990",
+        "priceRange": "$$",
+        "image": "{% static 'images/og-image.jpg' %}",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Washington",
+            "addressRegion": "DC",
+            "addressCountry": "US"
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": "38.9072",
+            "longitude": "-77.0369"
+        },
+        "areaServed": {
+            "@type": "GeoCircle",
+            "geoMidpoint": {
+                "@type": "GeoCoordinates",
+                "latitude": "38.9072",
+                "longitude": "-77.0369"
+            },
+            "geoRadius": "50000"
+        },
+        "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+            "opens": "07:00",
+            "closes": "18:00"
+        },
+        "sameAs": []
+    }
+    </script>
+    {% endblock %}
 </head>
 <body>
     <!-- Navigation -->
@@ -58,8 +120,10 @@
     {% endif %}
 
     <!-- Main Content -->
+    <main>
     {% block content %}
     {% endblock %}
+    </main>
 
     <!-- Footer -->
     <footer class="bg-dark text-white py-4 mt-5">
@@ -72,21 +136,20 @@
                 <div class="col-md-4">
                     <h5>Services</h5>
                     <ul class="list-unstyled">
-                        <li><a href="#" class="text-white-50">Drywall & Finishing</a></li>
-                        <li><a href="#" class="text-white-50">Framing</a></li>
-                        <li><a href="#" class="text-white-50">Painting</a></li>
-                        <li><a href="#" class="text-white-50">Demolition</a></li>
+                        <li><a href="{% url 'index' %}#services" class="text-white-50">Drywall & Finishing</a></li>
+                        <li><a href="{% url 'index' %}#services" class="text-white-50">Framing</a></li>
+                        <li><a href="{% url 'index' %}#services" class="text-white-50">Painting</a></li>
+                        <li><a href="{% url 'index' %}#services" class="text-white-50">Demolition</a></li>
                     </ul>
                 </div>
                 <div class="col-md-4">
                     <h5>Contact</h5>
-                    <p class="mb-1"><i class="fas fa-phone"></i> (571) 596-3990</p>
-                    <p class="mb-1"><i class="fas fa-envelope"></i> info@xxxxxxxxxx.com</p>
-                    <!-- <p><i class="fas fa-map-marker-alt"></i> Metropolitan Area</p> -->                    
+                    <p class="mb-1"><i class="fas fa-phone"></i> <a href="tel:+15715963990" class="text-white-50">(571) 596-3990</a></p>
+                    <p class="mb-1"><i class="fas fa-envelope"></i> info@prosconstruction.com</p>
                 </div>
             </div>
             <hr class="bg-white">
-            <p class="text-center mb-0">&copy; PROS Construction LLC. All rights reserved.</p>
+            <p class="text-center mb-0">&copy; {% now "Y" %} PROS Construction LLC. All rights reserved.</p>
         </div>
     </footer>
 
